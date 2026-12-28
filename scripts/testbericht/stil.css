@@ -1,0 +1,505 @@
+/*
+ * Testbericht – Gestaltung nach dem Simplex Corporate Design, passend zum CRM
+ * (public/css/crm.css): Weiß und Schwarz tragen die Seite, Warm-Rot ist Akzent,
+ * Stahlblau trägt die Tabellenköpfe. Arial, rechtwinklig, keine Verläufe, keine Schatten.
+ */
+
+:root {
+  color-scheme: light;
+  --flaeche: #ffffff;
+  --tinte: #000000;
+  --rot: #e64135;
+  --stahlblau: #5c7e96;
+  --steingrau: #a2a4a3;
+  --schiefergruen: #506f6e;
+  --gedaempft: #5f6160;
+  --haarlinie: #dcdedd;
+  --rot-hell: #fbe3e1;
+  --blau-hell: #eef1f3;
+  --schrift: Arial, "Liberation Sans", Helvetica, sans-serif;
+  --festbreite: "Liberation Mono", Consolas, "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 28px;
+}
+
+body {
+  margin: 0;
+  background: var(--flaeche);
+  color: var(--tinte);
+  font: 15px/22px var(--schrift);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+a {
+  color: var(--tinte);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--stahlblau);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--tinte);
+  outline-offset: 2px;
+}
+
+code,
+pre {
+  font-family: var(--festbreite);
+  font-size: 13px;
+}
+
+.band {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 12px;
+  background: var(--rot);
+}
+
+.breite {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Schutzraum um das Logo: mindestens die doppelte Höhe des Schriftzugs (hier 30 px). */
+.kopf {
+  border-bottom: 6px solid var(--tinte);
+}
+
+.kopf-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  padding-block: 30px;
+}
+
+.kopf-logo {
+  flex: none;
+  display: block;
+  width: auto;
+  height: 20px;
+}
+
+.kopf-titel {
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.kopf-titel b {
+  color: var(--rot);
+}
+
+main {
+  padding-block: 32px 64px;
+}
+
+.dachzeile {
+  color: var(--gedaempft);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 880px;
+  margin-top: 4px;
+  font-size: 30px;
+  line-height: 36px;
+}
+
+h2 {
+  margin: 56px 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--tinte);
+  font-size: 22px;
+  line-height: 28px;
+}
+
+h3 {
+  margin: 28px 0 12px;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.einleitung {
+  max-width: 880px;
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.text {
+  max-width: 880px;
+}
+
+.text + .text,
+.text + .liste,
+.liste + .text {
+  margin-top: 12px;
+}
+
+.liste {
+  max-width: 880px;
+  padding-left: 20px;
+}
+
+.liste li + li {
+  margin-top: 8px;
+}
+
+.inhalt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Kennzahlen */
+.kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.kennzahl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-top: 4px solid var(--stahlblau);
+  background: var(--blau-hell);
+}
+
+.kennzahl-name {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kennzahl-wert {
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+}
+
+.kennzahl-zusatz {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.kennzahl-hervorgehoben {
+  border-top-color: var(--rot);
+}
+
+.kennzahl-hervorgehoben .kennzahl-wert {
+  color: var(--rot);
+}
+
+/* Tabellen */
+.tabellenrahmen {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+h2 + .tabellenrahmen,
+h3 + .tabellenrahmen {
+  margin-top: 0;
+}
+
+.tabelle {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabelle th,
+.tabelle td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabelle thead th {
+  background: var(--stahlblau);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tabelle tbody tr {
+  border-bottom: 1px solid var(--haarlinie);
+}
+
+.tabelle .zahl {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.schmal {
+  white-space: nowrap;
+}
+
+.tabelle td.nummer {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.notiz {
+  color: var(--gedaempft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+td .notiz {
+  display: block;
+  margin-top: 2px;
+}
+
+/* Ergebnis: immer als Wort, das Quadrat davor ist nur zusätzliche Orientierung. */
+.ergebnis {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ergebnis::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--schiefergruen);
+}
+
+.ergebnis-fehler::before {
+  background: var(--rot);
+}
+
+.ergebnis-offen::before {
+  background: var(--steingrau);
+}
+
+.fehlertext {
+  margin-top: 6px;
+  padding: 8px 12px;
+  border-left: 8px solid var(--rot);
+  background: var(--rot-hell);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.hinweis {
+  max-width: 880px;
+  padding: 12px 16px;
+  border-left: 8px solid var(--stahlblau);
+  background: var(--blau-hell);
+}
+
+.hinweis-fehler {
+  border-left-color: var(--rot);
+  background: var(--rot-hell);
+}
+
+pre.befehle {
+  max-width: 880px;
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  border-left: 8px solid var(--stahlblau);
+  background: var(--blau-hell);
+  overflow-x: auto;
+  line-height: 20px;
+}
+
+/* Bildschirmfotos */
+.bilder {
+  display: grid;
+  gap: 40px;
+}
+
+.bilder-schmal {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 390px));
+  margin-top: 40px;
+}
+
+.bild img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--haarlinie);
+}
+
+.bild figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bild figcaption b {
+  margin-right: 6px;
+}
+
+.fuss {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 20px 40px;
+  border-top: 1px solid var(--haarlinie);
+  color: var(--gedaempft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (max-width: 900px) {
+  .kennzahlen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Schmale Bildschirme: Die Zellen einer Zeile stehen untereinander, nichts muss seitlich verschoben werden. */
+@media (max-width: 700px) {
+  .tabelle,
+  .tabelle tbody,
+  .tabelle tr,
+  .tabelle td {
+    display: block;
+  }
+
+  .tabelle thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tabelle tbody tr {
+    padding: 10px 0;
+  }
+
+  .tabelle tbody tr:first-child {
+    border-top: 4px solid var(--stahlblau);
+  }
+
+  .tabelle td {
+    padding: 2px 0;
+  }
+
+  .tabelle td.zahl {
+    text-align: left;
+  }
+
+  .tabelle td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+  }
+
+  .tabelle td.schmal,
+  .tabelle td .schmal {
+    white-space: normal;
+  }
+
+  .tabelle code {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 520px) {
+  .breite {
+    padding-inline: 16px;
+  }
+
+  .kennzahlen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  h1 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+@media print {
+  .band {
+    position: static;
+  }
+
+  .breite {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .inhalt {
+    display: none;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  tr,
+  .bild,
+  .kennzahl {
+    break-inside: avoid;
+  }
+
+  .tabellenrahmen {
+    overflow: visible;
+  }
+
+  .tabelle thead th,
+  .kennzahl,
+  .band,
+  .ergebnis::before,
+  .hinweis,
+  pre.befehle {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

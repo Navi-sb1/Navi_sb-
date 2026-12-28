@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Testbericht – CRM MAG Metall GmbH</title>
+<style>
+/*
+ * Testbericht – Gestaltung nach dem Simplex Corporate Design, passend zum CRM
+ * (public/css/crm.css): Weiß und Schwarz tragen die Seite, Warm-Rot ist Akzent,
+ * Stahlblau trägt die Tabellenköpfe. Arial, rechtwinklig, keine Verläufe, keine Schatten.
+ */
+
+:root {
+  color-scheme: light;
+  --flaeche: #ffffff;
+  --tinte: #000000;
+  --rot: #e64135;
+  --stahlblau: #5c7e96;
+  --steingrau: #a2a4a3;
+  --schiefergruen: #506f6e;
+  --gedaempft: #5f6160;
+  --haarlinie: #dcdedd;
+  --rot-hell: #fbe3e1;
+  --blau-hell: #eef1f3;
+  --schrift: Arial, "Liberation Sans", Helvetica, sans-serif;
+  --festbreite: "Liberation Mono", Consolas, "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 28px;
+}
+
+body {
+  margin: 0;
+  background: var(--flaeche);
+  color: var(--tinte);
+  font: 15px/22px var(--schrift);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+a {
+  color: var(--tinte);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--stahlblau);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--tinte);
+  outline-offset: 2px;
+}
+
+code,
+pre {
+  font-family: var(--festbreite);
+  font-size: 13px;
+}
+
+.band {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 12px;
+  background: var(--rot);
+}
+
+.breite {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Schutzraum um das Logo: mindestens die doppelte Höhe des Schriftzugs (hier 30 px). */
+.kopf {
+  border-bottom: 6px solid var(--tinte);
+}
+
+.kopf-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  padding-block: 30px;
+}
+
+.kopf-logo {
+  flex: none;
+  display: block;
+  width: auto;
+  height: 20px;
+}
+
+.kopf-titel {
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.kopf-titel b {
+  color: var(--rot);
+}
+
+main {
+  padding-block: 32px 64px;
+}
+
+.dachzeile {
+  color: var(--gedaempft);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 880px;
+  margin-top: 4px;
+  font-size: 30px;
+  line-height: 36px;
+}
+
+h2 {
+  margin: 56px 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--tinte);
+  font-size: 22px;
+  line-height: 28px;
+}
+
+h3 {
+  margin: 28px 0 12px;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.einleitung {
+  max-width: 880px;
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.text {
+  max-width: 880px;
+}
+
+.text + .text,
+.text + .liste,
+.liste + .text {
+  margin-top: 12px;
+}
+
+.liste {
+  max-width: 880px;
+  padding-left: 20px;
+}
+
+.liste li + li {
+  margin-top: 8px;
+}
+
+.inhalt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Kennzahlen */
+.kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.kennzahl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-top: 4px solid var(--stahlblau);
+  background: var(--blau-hell);
+}
+
+.kennzahl-name {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kennzahl-wert {
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+}
+
+.kennzahl-zusatz {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.kennzahl-hervorgehoben {
+  border-top-color: var(--rot);
+}
+
+.kennzahl-hervorgehoben .kennzahl-wert {
+  color: var(--rot);
+}
+
+/* Tabellen */
+.tabellenrahmen {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+h2 + .tabellenrahmen,
+h3 + .tabellenrahmen {
+  margin-top: 0;
+}
+
+.tabelle {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabelle th,
+.tabelle td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabelle thead th {
+  background: var(--stahlblau);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tabelle tbody tr {
+  border-bottom: 1px solid var(--haarlinie);
+}
+
+.tabelle .zahl {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.schmal {
+  white-space: nowrap;
+}
+
+.tabelle td.nummer {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.notiz {
+  color: var(--gedaempft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+td .notiz {
+  display: block;
+  margin-top: 2px;
+}
+
+/* Ergebnis: immer als Wort, das Quadrat davor ist nur zusätzliche Orientierung. */
+.ergebnis {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ergebnis::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--schiefergruen);
+}
+
+.ergebnis-fehler::before {
+  background: var(--rot);
+}
+
+.ergebnis-offen::before {
+  background: var(--steingrau);
+}
+
+.fehlertext {
+  margin-top: 6px;
+  padding: 8px 12px;
+  border-left: 8px solid var(--rot);
+  background: var(--rot-hell);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.hinweis {
+  max-width: 880px;
+  padding: 12px 16px;
+  border-left: 8px solid var(--stahlblau);
+  background: var(--blau-hell);
+}
+
+.hinweis-fehler {
+  border-left-color: var(--rot);
+  background: var(--rot-hell);
+}
+
+pre.befehle {
+  max-width: 880px;
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  border-left: 8px solid var(--stahlblau);
+  background: var(--blau-hell);
+  overflow-x: auto;
+  line-height: 20px;
+}
+
+/* Bildschirmfotos */
+.bilder {
+  display: grid;
+  gap: 40px;
+}
+
+.bilder-schmal {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 390px));
+  margin-top: 40px;
+}
+
+.bild img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--haarlinie);
+}
+
+.bild figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bild figcaption b {
+  margin-right: 6px;
+}
+
+.fuss {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 20px 40px;
+  border-top: 1px solid var(--haarlinie);
+  color: var(--gedaempft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (max-width: 900px) {
+  .kennzahlen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Schmale Bildschirme: Die Zellen einer Zeile stehen untereinander, nichts muss seitlich verschoben werden. */
+@media (max-width: 700px) {
+  .tabelle,
+  .tabelle tbody,
+  .tabelle tr,
+  .tabelle td {
+    display: block;
+  }
+
+  .tabelle thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tabelle tbody tr {
+    padding: 10px 0;
+  }
+
+  .tabelle tbody tr:first-child {
+    border-top: 4px solid var(--stahlblau);
+  }
+
+  .tabelle td {
+    padding: 2px 0;
+  }
+
+  .tabelle td.zahl {
+    text-align: left;
+  }
+
+  .tabelle td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+  }
+
+  .tabelle td.schmal,
+  .tabelle td .schmal {
+    white-space: normal;
+  }
+
+  .tabelle code {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 520px) {
+  .breite {
+    padding-inline: 16px;
+  }
+
+  .kennzahlen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  h1 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+@media print {
+  .band {
+    position: static;
+  }
+
+  .breite {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .inhalt {
+    display: none;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  tr,
+  .bild,
+  .kennzahl {
+    break-inside: avoid;
+  }
+
+  .tabellenrahmen {
+    overflow: visible;
+  }
+
+  .tabelle thead th,
+  .kennzahl,
+  .band,
+  .ergebnis::before,
+  .hinweis,
+  pre.befehle {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="kopf">
+  <div class="breite kopf-zeile">
+    <img class="kopf-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJSWiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiIHdpZHRoPSIyNDQuMDYzcHgiIGhlaWdodD0iMzguMDk3cHgiIHZpZXdCb3g9IjAgMCAyNDQuMDYzIDM4LjA5NyIgZW5hYmxlLWJhY2tncm91bmQ9Im5ldyAwIDAgMjQ0LjA2MyAzOC4wOTciIHhtbDpzcGFjZT0icHJlc2VydmUiPgo8Zz4KJiN4OTs8Zz4KJiN4OTsmI3g5OzxwYXRoIGQ9Ik0yMzcuNzExLDM2LjE0NWwtNS40OTItOS44NjdsLTUuNDUxLDkuODY3aC02LjMyNmw4Ljc5My0xNC41MjRsLTguMjM4LTEzLjgxaDYuMjg5bDQuOTM0LDkuMTUybDQuOTc1LTkuMTUyaDYuMjQ2ICAgIGwtOC4yMzQsMTMuODFsOC44MzIsMTQuNTI0SDIzNy43MTF6Ij48L3BhdGg+CiYjeDk7JiN4OTs8cGF0aCBkPSJNOTIuMDc2LDM2LjM4NWMtNC4yOTksMC03LjU2Mi0wLjkxOC0xMC4zNDgtMy43NDNsMy41ODItMy41OGMxLjc4OSwxLjc5MSw0LjIxOSwyLjM4OSw2LjgwNSwyLjM4OSAgICBjMy4zMDMsMCw1LjA1My0xLjI3NSw1LjA1My0zLjU0M2MwLTAuOTU1LTAuMjc1LTEuNzUyLTAuODczLTIuMzQ3Yy0wLjU1OS0wLjUxOC0xLjExNy0wLjc1OS0yLjU0OS0wLjk1N2wtMy4zODEtMC41MTYgICAgYy0yLjUxLTAuMzU4LTQuMjE5LTEuMTE0LTUuNDk0LTIuMzQ5Yy0xLjM1NC0xLjMxMi0yLjAyOS0zLjE4NC0yLjAyOS01LjU3MmMwLTUuMDUzLDMuNzQyLTguNTk4LDkuODcxLTguNTk4ICAgIGMzLjg5OCwwLDYuNzI1LDAuOTU3LDkuMTUyLDMuMzA1bC0zLjUwMiwzLjQ2MmMtMS43NTItMS43MTItMy45MzktMS45NDgtNS44MTEtMS45NDhjLTIuOTQzLDAtNC4zMzgsMS42My00LjMzOCwzLjU4MiAgICBjMCwwLjc1NiwwLjE5OSwxLjQ3MSwwLjc5NywyLjAyOWMwLjU1NywwLjUxNiwxLjM5MywwLjkxNSwyLjU4NiwxLjA3NWwzLjM4MywwLjUxN2MyLjU4NiwwLjM1Niw0LjE3OCwxLjAzNSw1LjQxMiwyLjIyOCAgICBjMS41MTQsMS4zOTQsMi4xODgsMy40MjIsMi4xODgsNS45NjhDMTAyLjU4LDMzLjI4LDk4LjA0NSwzNi4zODUsOTIuMDc2LDM2LjM4NXoiPjwvcGF0aD4KJiN4OTsmI3g5OzxwYXRoIGQ9Ik0xMDguNzQ4LDM2LjE0NVY3LjgxMWg1LjUzM3YyOC4zMzRIMTA4Ljc0OHoiPjwvcGF0aD4KJiN4OTsmI3g5OzxwYXRoIGQ9Ik0xNDIuNDEyLDM2LjE0NVYxOS42MzFsLTUuNDE0LDEwLjc0NGgtMy43MzhsLTUuNDUxLTEwLjc0NHYxNi41MTRoLTUuNTM1VjcuODExaDUuNDUzbDcuNDAyLDE1LjMyMWw3LjM2MS0xNS4zMjFoNS40NTMgICAgdjI4LjMzNEgxNDIuNDEyeiI+PC9wYXRoPgomI3g5OyYjeDk7PHBhdGggZD0iTTE2NC43MDcsMjUuNDc5aC00LjA2NHYxMC42NjVoLTUuNTI5VjcuODExaDkuNTk0YzUuODkxLDAsOS4zNTQsNC4wMTgsOS4zNTQsOC44MzQgICAgQzE3NC4wNjEsMjEuNDYyLDE3MC41OTgsMjUuNDc5LDE2NC43MDcsMjUuNDc5eiBNMTY0LjQzLDEyLjc0NWgtMy43ODd2Ny43NmgzLjc4N2MyLjUwNCwwLDQuMDk4LTEuNTUxLDQuMDk4LTMuODYgICAgQzE2OC41MjcsMTQuMzM2LDE2Ni45MzQsMTIuNzQ1LDE2NC40MywxMi43NDV6Ij48L3BhdGg+CiYjeDk7JiN4OTs8cGF0aCBkPSJNMTc4LjM5OCwzNi4xNDVWNy44MTFoNS41Mjl2MjMuNGgxMC40MDR2NC45MzRIMTc4LjM5OHoiPjwvcGF0aD4KJiN4OTsmI3g5OzxwYXRoIGQ9Ik0xOTkuNjQxLDM2LjE0NVY3LjgxMWgxNi4zNTJ2NC45MzVoLTEwLjgxNnY2LjY0NmgxMC44MTZ2NC45MzRoLTEwLjgxNnY2Ljg4NmgxMC44MTZ2NC45MzRIMTk5LjY0MXoiPjwvcGF0aD4KJiN4OTs8L2c+CiYjeDk7PGc+CiYjeDk7JiN4OTs8cGF0aCBkPSJNMS4yMDMsMzguMDk3bDIuMjIxLTIuODExYzQuNDA2LTUuNzQ2LDEyLjcyMS05Ljc5NSwyMC4wNDEtOS44MDRjNy4zMTgsMC4wMDksMTUuNTg2LDQuMzk5LDIwLjAwOCw5LjgwNGwyLjE4OSwyLjgxMSAgICBoMS4xOTdMMjMuNDY1LDBMMCwzOC4wOTdIMS4yMDN6Ij48L3BhdGg+CiYjeDk7JiN4OTs8cGF0aCBkPSJNNzUuNjM3LDBsLTIuMjE5LDIuODExYy00LjQwOCw1Ljc0Ny0xMi43MjMsOS43OTQtMjAuMDQzLDkuODA0Yy03LjMxOC0wLjAxLTE1LjU4Ni00LjQtMjAuMDEtOS44MDRMMzEuMTc4LDBIMjkuOTggICAgbDIzLjM5NSwzOC4wOTdMNzYuODQsMEg3NS42Mzd6Ij48L3BhdGg+CiYjeDk7PC9nPgo8L2c+Cjwvc3ZnPg==" alt="Simplex" width="128" height="20">
+    <p class="kopf-titel"><b>Testbericht</b> CRM MAG Metall GmbH</p>
+  </div>
+</header>
+<main class="breite">
+<p class="dachzeile">Stand 28.12.2026, 16:31 Uhr</p>
+<h1>Alle geforderten Abläufe funktionieren mit den zehn fiktiven Kunden</h1>
+<p class="einleitung">Geprüft wurde, ob sich mit dem CRM Kunden anlegen, bearbeiten und suchen, Verkaufschancen durch die definierten Status führen und fällige Wiedervorlagen sehen lassen. Dafür wurden zehn frei erfundene Kunden mit 15 Ansprechpartnern, 15 Verkaufschancen und 16 Wiedervorlagen in einem Browser über die Oberfläche eingegeben – in ein frisch gestartetes Programm mit leerer Datenbank.</p><p class="einleitung">Ergebnis: 55 von 55 Abnahmeprüfungen im Browser und 225 von 225 automatischen Tests sind bestanden. Beim Testen und bei der Durchsicht des Programmcodes wurden 22 Fehler gefunden und behoben (Abschnitt 7).</p>
+
+<div class="kennzahlen">
+  
+  <div class="kennzahl">
+    <span class="kennzahl-name">Abnahme im Browser</span>
+    <span class="kennzahl-wert">55 / 55</span>
+    <span class="kennzahl-zusatz">alle Prüfungen bestanden</span>
+  </div>
+  <div class="kennzahl">
+    <span class="kennzahl-name">Automatische Tests</span>
+    <span class="kennzahl-wert">225 / 225</span>
+    <span class="kennzahl-zusatz">alle bestanden · 23 Testdateien</span>
+  </div>
+  <div class="kennzahl">
+    <span class="kennzahl-name">Fiktive Kunden</span>
+    <span class="kennzahl-wert">10</span>
+    <span class="kennzahl-zusatz">15 Ansprechpartner · 15 Verkaufschancen · 16 Wiedervorlagen</span>
+  </div>
+  <div class="kennzahl">
+    <span class="kennzahl-name">Gefundene Fehler</span>
+    <span class="kennzahl-wert">22</span>
+    <span class="kennzahl-zusatz">alle behoben und durch Tests abgesichert</span>
+  </div>
+</div>
+<nav aria-label="Inhalt">
+  <ol class="inhalt"><li><a href="#ziele">1 Zielerreichung</a></li><li><a href="#vorgehen">2 Vorgehen</a></li><li><a href="#kunden">3 Die zehn Kunden</a></li><li><a href="#abnahme">4 Abnahmetest im Browser</a></li><li><a href="#status">5 Definierte Status</a></li><li><a href="#automatisch">6 Automatische Tests</a></li><li><a href="#fehler">7 Behobene Fehler</a></li><li><a href="#grenzen">8 Bekannte Grenzen</a></li><li><a href="#bilder">9 Bildschirmfotos</a></li><li><a href="#wiederholen">10 Tests wiederholen</a></li></ol>
+</nav>
+
+<h2 id="ziele">1 Zielerreichung</h2>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Ziel aus dem Auftrag</th><th scope="col">Nachweis</th><th scope="col">Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td><b>Kunden anlegen</b></td><td>Prüfungen A1–A7 im Browser</td><td><span class="ergebnis">erfüllt (7 von 7)</span></td></tr>
+    <tr><td><b>Kunden bearbeiten</b></td><td>Prüfungen B1–B5 im Browser</td><td><span class="ergebnis">erfüllt (5 von 5)</span></td></tr>
+    <tr><td><b>Kunden suchen</b></td><td>Prüfungen C1–C4 im Browser</td><td><span class="ergebnis">erfüllt (4 von 4)</span></td></tr>
+    <tr><td><b>Verkaufschancen durch definierte Status führen</b></td><td>Prüfungen E1–E12 im Browser</td><td><span class="ergebnis">erfüllt (12 von 12)</span></td></tr>
+    <tr><td><b>Fällige Wiedervorlagen sehen</b></td><td>Prüfungen F1–F9 im Browser</td><td><span class="ergebnis">erfüllt (9 von 9)</span></td></tr>
+    <tr><td><b>Verifikation mit zehn fiktiven Kunden</b></td><td>Prüfungen A4, D1, E1, F1: alle Datensätze über die Oberfläche eingegeben</td><td><span class="ergebnis">erfüllt</span></td></tr>
+    
+  </tbody>
+</table>
+</div>
+<h3>Zusätzlich geprüft</h3>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Thema</th><th scope="col">Nachweis</th><th scope="col">Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td><b>Ansprechpartner pflegen</b></td><td>Prüfungen D1–D5 im Browser</td><td><span class="ergebnis">erfüllt (5 von 5)</span></td></tr>
+    <tr><td><b>Löschen mit Rückfrage</b></td><td>Prüfung G1 im Browser</td><td><span class="ergebnis">erfüllt (1 von 1)</span></td></tr>
+    <tr><td><b>Daten bleiben erhalten (Neustart, Datensicherung)</b></td><td>Prüfungen H1–H2 im Browser</td><td><span class="ergebnis">erfüllt (2 von 2)</span></td></tr>
+    <tr><td><b>Sicherheit, Bedienbarkeit, Corporate Design</b></td><td>Prüfungen I1–I10 im Browser</td><td><span class="ergebnis">erfüllt (10 von 10)</span></td></tr>
+    
+  </tbody>
+</table>
+</div>
+
+<h2 id="vorgehen">2 Vorgehen</h2>
+<p class="text">Das Repository war zu Beginn leer; es gab keinen vorhandenen Code, der hätte weiterverwendet werden können. Übernommen wurde das vorhandene Corporate Design (Farben, Schrift, Logo). Geprüft wurde auf drei Ebenen:</p>
+<ol class="liste">
+  <li><b>Abnahmetest im Browser</b> (<code>tests/e2e/abnahme.js</code>): Das CRM wird als eigenes Programm mit leerer Datenbank gestartet. Ein ferngesteuerter Browser legt die zehn Kunden über die Formulare an und führt alle Abläufe so aus wie bei der täglichen Arbeit – einschließlich Fehleingaben, Neustart des Programms und Smartphone-Breite. Die erwarteten Ergebnisse (Trefferlisten, Summen, Reihenfolgen) stehen ausgeschrieben im Test und werden nicht aus dem Programm abgeleitet.</li><li><b>Integrationstests</b> (<code>tests/integration/</code>): Anfragen an die laufende Anwendung mit festem Datum, vor allem für Sonderfälle und Sicherheit: fremde Formulare, manipulierte Adressen, Anmeldung, Tageswechsel.</li><li><b>Unit-Tests</b> (<code>tests/unit/</code>): Die Regeln für sich: Statuswechsel, Fälligkeit, Suche, Beträge, Datum und Zeitzonen.</li>
+</ol>
+<p class="text">Zusätzlich wurde der Programmcode unabhängig von diesen Tests durchgesehen: Eine zweite, getrennt arbeitende KI-Instanz hat gezielt nach Schwachstellen gesucht; jeder Fund wurde mit einer Gegenprobe am Programm bestätigt, bevor er behoben wurde. Dabei fielen 12 weitere Fehler auf, die die Tests bis dahin nicht erfasst hatten (Abschnitt 7, Nr. 11–22) – einer von mittlerem Gewicht (Nr. 11), die übrigen gering. Jeder davon ist behoben und seither durch eigene Tests abgesichert. Eine Prüfung durch Menschen – fachlich oder als Sicherheitsgutachten – hat nicht stattgefunden.</p>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Umgebung des Testlaufs</th><th scope="col">Angabe</th></tr></thead>
+  <tbody>
+    <tr><td><b>Datum des Testlaufs</b></td><td>Montag, 28. Dezember 2026</td></tr>
+    <tr><td><b>Node.js</b></td><td>v22.24.0</td></tr>
+    <tr><td><b>Browser</b></td><td>Chromium 159.0.8154.112, ferngesteuert mit Playwright 1.63.0</td></tr>
+    <tr><td><b>Betriebssystem</b></td><td>Linux (x64)</td></tr>
+    <tr><td><b>Zeitzone</b></td><td>UTC</td></tr>
+    
+  </tbody>
+</table>
+</div>
+
+<h2 id="kunden">3 Die zehn fiktiven Kunden</h2>
+<p class="text">Alle Firmen, Personen, Anschriften und Vorgänge sind frei erfunden: E-Mail- und Internetadressen enden auf „.example“, die Rufnummern stammen aus Bereichen, die die Bundesnetzagentur für solche Zwecke freihält. Dieselben Daten lädt der Befehl „npm run demo“ zum Ausprobieren.</p>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Nr.</th><th scope="col">Kunde</th><th scope="col">Ansprechpartner</th><th scope="col">Verkaufschancen und erreichter Status</th><th scope="col">Wiedervorlagen</th></tr></thead>
+  <tbody>
+    <tr><td class="nummer">K-10001</td><td><b>Österle Feinblech KG</b><span class="notiz">Köln · Aktiv</span></td><td data-label="Ansprechpartner">René Weiß<br>Aylin Öztürk</td><td data-label="Verkaufschancen und erreichter Status">Rahmenvertrag Feinblech 2027, 48.500,00 € <span class="schmal">→ <b>Angebot</b></span><br>Edelstahl-Zuschnitte Sonderformat, 7.250,00 € <span class="schmal">→ <b>Gewonnen</b></span></td><td data-label="Wiedervorlagen">1 überfällig, 1 heute fällig</td></tr>
+    <tr><td class="nummer">K-10002</td><td><b>Brückner &amp; Söhne Stahlbau GmbH</b><span class="notiz">Hamburg · Aktiv</span></td><td data-label="Ansprechpartner">Jörg Brückner<br>Svenja Petersen</td><td data-label="Verkaufschancen und erreichter Status">Träger und Profile Hallenneubau, 132.000,00 € <span class="schmal">→ <b>Verhandlung</b></span></td><td data-label="Wiedervorlagen">1 künftig</td></tr>
+    <tr><td class="nummer">K-10003</td><td><b>Nordkante Maschinenbau AG</b><span class="notiz">Hamburg · Interessent</span></td><td data-label="Ansprechpartner">Dr. Katharina Lindqvist</td><td data-label="Verkaufschancen und erreichter Status">Präzisionsstahlrohre Erstauftrag, 18.900,00 € <span class="schmal">→ <b>Qualifiziert</b></span></td><td data-label="Wiedervorlagen">1 überfällig</td></tr>
+    <tr><td class="nummer">K-10004</td><td><b>Weißgerber Apparatebau GmbH</b><span class="notiz">München · Aktiv</span></td><td data-label="Ansprechpartner">Maximilian Weißgerber<br>Zoë Krämer</td><td data-label="Verkaufschancen und erreichter Status">Edelstahlbleche 1.4404 für Behälterserie, 64.800,00 € <span class="schmal">→ <b>Verhandlung</b></span><br>Rohrbögen Nachbestellung, 3.480,00 € <span class="schmal">→ <b>Verloren</b></span></td><td data-label="Wiedervorlagen">1 heute fällig, 1 künftig</td></tr>
+    <tr><td class="nummer">K-10005</td><td><b>Fördertechnik Grünwald GmbH</b><span class="notiz">Frankfurt am Main · Aktiv</span></td><td data-label="Ansprechpartner">Tobias Grünwald</td><td data-label="Verkaufschancen und erreichter Status">Rollenbahn-Profile Quartalsbedarf, 22.400,00 € <span class="schmal">→ <b>Angebot</b></span><br>Verzinkte Konsolen Sonderanfertigung, 9.900,00 € <span class="schmal">→ <b>Neu</b></span></td><td data-label="Wiedervorlagen">1 künftig, 1 erledigt</td></tr>
+    <tr><td class="nummer">K-10006</td><td><b>Kupferhof Elektrotechnik e. K.</b><span class="notiz">Berlin · Interessent</span></td><td data-label="Ansprechpartner">Małgorzata Nowak</td><td data-label="Verkaufschancen und erreichter Status">Kupferschienen Probebestellung, 1.950,00 € <span class="schmal">→ <b>Neu</b></span></td><td data-label="Wiedervorlagen">1 künftig</td></tr>
+    <tr><td class="nummer">K-10007</td><td><b>Alpenrand Fassadenbau GmbH</b><span class="notiz">München · Aktiv</span></td><td data-label="Ansprechpartner">Florian Huber<br>Lea Strauß</td><td data-label="Verkaufschancen und erreichter Status">Aluminium-Verbundplatten Bürogebäude, 86.300,00 € <span class="schmal">→ <b>Gewonnen</b></span><br>Unterkonstruktion Edelstahl, 15.600,00 € <span class="schmal">→ <b>Angebot</b></span></td><td data-label="Wiedervorlagen">1 überfällig, 1 künftig</td></tr>
+    <tr><td class="nummer">K-10008</td><td><b>Mainufer Aufzugskomponenten GmbH</b><span class="notiz">Frankfurt am Main · Interessent</span></td><td data-label="Ansprechpartner">Emre Yıldız</td><td data-label="Verkaufschancen und erreichter Status">Kabinenbleche gebürstet, Serie A, 27.750,00 € <span class="schmal">→ <b>Qualifiziert</b></span></td><td data-label="Wiedervorlagen">1 künftig</td></tr>
+    <tr><td class="nummer">K-10009</td><td><b>Spreewerk Metallwaren UG</b><span class="notiz">Berlin · Inaktiv</span></td><td data-label="Ansprechpartner">Kim Schäfer</td><td data-label="Verkaufschancen und erreichter Status">Reaktivierung: Lochbleche Standardprogramm, 4.200,00 € <span class="schmal">→ <b>Verloren</b></span></td><td data-label="Wiedervorlagen">1 künftig</td></tr>
+    <tr><td class="nummer">K-10010</td><td><b>Rheinbogen Kälte- und Klimatechnik GmbH</b><span class="notiz">Köln · Aktiv</span></td><td data-label="Ansprechpartner">Hannah Vogel<br>Stefan Müller</td><td data-label="Verkaufschancen und erreichter Status">Kupferrohre und Fittings Jahresbedarf, 39.000,00 € <span class="schmal">→ <b>Verhandlung</b></span><br>Gehäusebleche verzinkt, 11.300,00 € <span class="schmal">→ <b>Neu</b></span></td><td data-label="Wiedervorlagen">1 überfällig, 1 künftig, 1 erledigt</td></tr>
+    
+  </tbody>
+</table>
+</div>
+
+<h2 id="abnahme">4 Abnahmetest im Browser</h2>
+<p class="text">55 von 55 Prüfungen bestanden (Laufzeit 49,1 Sekunden, Chromium 159.0.8154.112). Die Prüfungen bauen aufeinander auf: Die Datensätze der zehn Kunden entstehen in den Gruppen A, D, E und F und werden in den übrigen weiterverwendet.</p>
+
+<h3>A · Kunden anlegen <span class="notiz">(7 von 7 bestanden)</span></h3>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Nr.</th><th scope="col">Prüfung</th><th scope="col">Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td class="nummer">A1</td><td>Leeres CRM: Übersicht führt zum Anlegen des ersten Kunden</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">A2</td><td>Pflichtfeld: ohne Firma wird nichts angelegt, die Meldung nennt das Feld</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">A3</td><td>Eingabeprüfung: PLZ, Telefon, E-Mail und Website werden einzeln beanstandet</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">A4</td><td>Die zehn fiktiven Kunden über das Formular anlegen<span class="notiz">Kundennummern K-10001 bis K-10010 fortlaufend vergeben</span></td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">A5</td><td>Kundenliste zeigt alle zehn Kunden, alphabetisch (Ö bei O, nicht hinter Z)</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">A6</td><td>Mögliche Dublette: gleicher Name im selben Ort wird erst nach Rückfrage angelegt</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">A7</td><td>Nach dem Anlegen: „Neu laden“ und „Zurück“ legen keinen zweiten Kunden an</td><td><span class="ergebnis">bestanden</span></td></tr>
+    
+  </tbody>
+</table>
+</div>
+<h3>B · Kunden bearbeiten <span class="notiz">(5 von 5 bestanden)</span></h3>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Nr.</th><th scope="col">Prüfung</th><th scope="col">Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td class="nummer">B1</td><td>Bearbeiten-Formular ist mit den gespeicherten Angaben vorbelegt</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">B2</td><td>Änderungen (Status, Telefon, Notiz) werden gespeichert und überall angezeigt</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">B3</td><td>Ungültige Änderung wird abgelehnt, der gespeicherte Stand bleibt</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">B4</td><td>Firmenname ändern: Liste und Suche kennen den neuen Namen, die Kundennummer bleibt</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">B5</td><td>„Abbrechen“ im Formular verwirft die Eingaben</td><td><span class="ergebnis">bestanden</span></td></tr>
+    
+  </tbody>
+</table>
+</div>
+<h3>C · Kunden suchen <span class="notiz">(4 von 4 bestanden)</span></h3>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Nr.</th><th scope="col">Prüfung</th><th scope="col">Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td class="nummer">C1</td><td>Suche: 34 Anfragen liefern genau die erwarteten Kunden<span class="notiz">„österle“ → 1 · „OSTERLE“ → 1 · „oesterle“ → 1 · „feinbl“ → 1 · „Brückner &amp; Söhne“ → 1 · „brueckner“ → 1 · „weissgerber“ → 1 · „K-10003“ → 1 · „k10003“ → 1 · „hamburg“ → 2 · „muenchen“ → 2 · „Frankfurt am Main“ → 2 · „60327“ → 1 · „gmbh köln“ → 1 · „öztürk“ → 1 · „ozturk“ → 1 · „malgorzata“ → 1 · „yildiz“ → 1 · „zoe kraemer“ → 1 · „mueller“ → 1 · „Einkaufsleitung“ → 1 · „fassaden“ → 1 · „0221 4710 660“ → 1 · „02214710660“ → 1 · „+49 221 4710660“ → 1 · „0171 3920046“ → 1 · „rheinbogen-klima.example“ → 1 · „stahlbau hamburg jörg“ → 1 · „stahlbau köln“ → 0 · „gibt-es-nicht“ → 0 · „%“ → 0 · „_“ → 0 · „&#39;; DROP TABLE kunden; --“ → 0 · „&lt;script&gt;alert(1)&lt;/script&gt;“ → 0</span></td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">C2</td><td>Trefferzeile und leeres Ergebnis sind verständlich; „Zurücksetzen“ zeigt wieder alle</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">C3</td><td>Filter nach Status und Sortierung, auch zusammen mit der Suche</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">C4</td><td>Suchfeld im Seitenkopf funktioniert von jeder Seite aus</td><td><span class="ergebnis">bestanden</span></td></tr>
+    
+  </tbody>
+</table>
+</div>
+<h3>D · Ansprechpartner pflegen <span class="notiz">(5 von 5 bestanden)</span></h3>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Nr.</th><th scope="col">Prüfung</th><th scope="col">Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td class="nummer">D1</td><td>Alle 15 Ansprechpartner bei ihren Kunden anlegen; der erste wird Hauptkontakt</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">D2</td><td>Kundenliste zeigt den Hauptkontakt; Liste aller Ansprechpartner zählt 15</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">D3</td><td>Hauptkontakt wechseln: es bleibt bei genau einem je Kunde</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">D4</td><td>Ansprechpartner bearbeiten und löschen</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">D5</td><td>Hauptkontakt lässt sich nicht abwählen; wird er gelöscht, rückt ein anderer nach</td><td><span class="ergebnis">bestanden</span></td></tr>
+    
+  </tbody>
+</table>
+</div>
+<h3>E · Verkaufschancen durch die definierten Status führen <span class="notiz">(12 von 12 bestanden)</span></h3>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Nr.</th><th scope="col">Prüfung</th><th scope="col">Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td class="nummer">E1</td><td>Alle 15 Verkaufschancen beim Kunden anlegen; jede beginnt im Status „Neu“</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">E2</td><td>Eingabeprüfung: Titel fehlt, Betrag „12.5“ ist mehrdeutig und wird nicht geraten</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">E3</td><td>„Verloren“ verlangt einen Verlustgrund – ohne Grund bleibt der Status</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">E4</td><td>Jede Verkaufschance Schritt für Schritt durch ihre Status führen; angeboten werden nur erlaubte Wechsel<span class="notiz">29 Statuswechsel über die Oberfläche</span></td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">E5</td><td>Regelweg Neu → Qualifiziert → Angebot → Verhandlung → Gewonnen ist vollständig nachvollziehbar</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">E6</td><td>Nicht vorgesehene Wechsel werden auch bei direktem Aufruf abgelehnt (alle 22 Paare)<span class="notiz">22 abgelehnte Wechsel, 1 unbekannter Status</span></td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">E7</td><td>Pipeline zeigt je Status Anzahl und Summe wie erwartet</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">E8</td><td>Weiter-Schaltfläche in der Pipeline verschiebt die Karte; zurück geht es über die Detailseite</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">E9</td><td>Abschluss zurücknehmen: Gewonnen → Verhandlung → Gewonnen, Verloren → Neu → Verloren</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">E10</td><td>Liste der Verkaufschancen: Filter „Alle offenen“, „Gewonnen“ und Suche</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">E11</td><td>Verkaufschance bearbeiten: Wert ändern wirkt sich auf die Summen aus, der Status bleibt</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">E12</td><td>Je Status ist genau der Regelschritt als Hauptaktion hervorgehoben; abgeschlossene Verkaufschancen haben keine</td><td><span class="ergebnis">bestanden</span></td></tr>
+    
+  </tbody>
+</table>
+</div>
+<h3>F · Fällige Wiedervorlagen sehen <span class="notiz">(9 von 9 bestanden)</span></h3>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Nr.</th><th scope="col">Prüfung</th><th scope="col">Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td class="nummer">F1</td><td>Alle 16 Wiedervorlagen beim Kunden anlegen (überfällig, heute, künftig)</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">F2</td><td>Eingabeprüfung: Betreff und Fälligkeit sind Pflicht, der 30. Februar ist kein Datum</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">F3</td><td>Übersicht: Kennzahl, Zähler in der Navigation und Liste der fälligen Wiedervorlagen stimmen</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">F4</td><td>Wiedervorlagen: „Fällig“, „Nächste 7 Tage“, „Alle offenen“ und „Erledigt“ zeigen das Richtige</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">F5</td><td>„Erledigt“ nimmt eine Wiedervorlage aus den fälligen, „Wieder öffnen“ holt sie zurück</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">F6</td><td>„+1 Tag“ verschiebt eine überfällige Wiedervorlage auf morgen – sie ist dann nicht mehr fällig</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">F7</td><td>Termin einer Wiedervorlage ändern: mit Datum von gestern ist sie wieder fällig</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">F8</td><td>Wiedervorlage aus einer Verkaufschance heraus: Bezug vorbelegt, heute fällig, danach löschen</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">F9</td><td>Kundenseite bündelt Ansprechpartner, Verkaufschancen und Wiedervorlagen des Kunden</td><td><span class="ergebnis">bestanden</span></td></tr>
+    
+  </tbody>
+</table>
+</div>
+<h3>G · Löschen <span class="notiz">(1 von 1 bestanden)</span></h3>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Nr.</th><th scope="col">Prüfung</th><th scope="col">Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td class="nummer">G1</td><td>Elfter Kunde mit Ansprechpartner, Verkaufschance und Wiedervorlage; Löschen nimmt alles mit – und nur das<span class="notiz">Kundennummer K-10012: gelöschte Nummern werden nicht neu vergeben</span></td><td><span class="ergebnis">bestanden</span></td></tr>
+    
+  </tbody>
+</table>
+</div>
+<h3>H · Neustart und Datensicherung <span class="notiz">(2 von 2 bestanden)</span></h3>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Nr.</th><th scope="col">Prüfung</th><th scope="col">Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td class="nummer">H1</td><td>Programm beenden und neu starten: alle Daten sind unverändert da</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">H2</td><td>Datensicherung (npm run sicherung) erzeugt eine vollständige, lesbare Kopie<span class="notiz">Sicherung: crm_2026-12-28_163232.sqlite</span></td><td><span class="ergebnis">bestanden</span></td></tr>
+    
+  </tbody>
+</table>
+</div>
+<h3>I · Sicherheit, Bedienbarkeit und Gestaltung <span class="notiz">(10 von 10 bestanden)</span></h3>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Nr.</th><th scope="col">Prüfung</th><th scope="col">Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td class="nummer">I1</td><td>Eingaben mit Markup werden als Text angezeigt und nicht ausgeführt</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">I2</td><td>Fremde Internetseite kann im Browser des Nutzers nichts ins CRM schreiben</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">I3</td><td>Doppelklick auf „Speichern“ legt nur einen Datensatz an</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">I4</td><td>Formulare sind beschriftet, jede Seite hat genau eine Hauptüberschrift, Tastaturbedienung beginnt beim Sprunglink<span class="notiz">13 Seiten geprüft</span></td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">I5</td><td>Corporate Design: Simplex-Logo unverändert, Hausfarben und Schrift wie vorgegeben</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">I6</td><td>Schmale Bildschirme (390 px): keine Seite läuft seitlich über, alles bleibt erreichbar<span class="notiz">11 Seiten geprüft</span></td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">I7</td><td>Ohne JavaScript bleibt das CRM vollständig bedienbar</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">I8</td><td>Ungewöhnliche Adressen bringen den Server nicht zum Absturz<span class="notiz">Antworten: 404, 404, 404, 400, 404, 404, 404</span></td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">I9</td><td>Unbekannte Adressen und gelöschte Datensätze ergeben eine verständliche Fehlerseite</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="nummer">I10</td><td>Während des gesamten Laufs: keine Skriptfehler, keine verletzte Inhaltsrichtlinie, keine unerwarteten Fehlerantworten</td><td><span class="ergebnis">bestanden</span></td></tr>
+    
+  </tbody>
+</table>
+</div>
+
+<h2 id="status">5 Definierte Status der Verkaufschancen</h2>
+<p class="text">Jede Verkaufschance beginnt in „Neu“ und wird Schritt für Schritt weitergeführt; nur die Verhandlung darf entfallen. Der Abschluss als „Verloren“ verlangt einen Verlustgrund, ein Abschluss lässt sich zurücknehmen. Jeder Wechsel steht mit Zeitpunkt im Verlauf. Von den 36 denkbaren Kombinationen sind 14 erlaubt; die übrigen 22 lehnt das Programm ab – auch dann, wenn die Anfrage an der Oberfläche vorbei gesendet wird (Prüfung E6).</p>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Status</th><th scope="col">Bedeutung</th><th scope="col">Erlaubte nächste Status</th></tr></thead>
+  <tbody>
+    <tr><td><b>Neu</b></td><td>Anfrage oder Bedarf ist erfasst.</td><td data-label="Erlaubte nächste Status">Qualifiziert, Verloren</td></tr>
+    <tr><td><b>Qualifiziert</b></td><td>Bedarf, Budget und Entscheider sind geklärt.</td><td data-label="Erlaubte nächste Status">Angebot, Neu, Verloren</td></tr>
+    <tr><td><b>Angebot</b></td><td>Das Angebot ist abgegeben.</td><td data-label="Erlaubte nächste Status">Verhandlung, Gewonnen, Qualifiziert, Verloren</td></tr>
+    <tr><td><b>Verhandlung</b></td><td>Preise und Konditionen werden verhandelt.</td><td data-label="Erlaubte nächste Status">Gewonnen, Angebot, Verloren</td></tr>
+    <tr><td><b>Gewonnen</b></td><td>Der Auftrag ist erteilt.</td><td data-label="Erlaubte nächste Status">Verhandlung</td></tr>
+    <tr><td><b>Verloren</b></td><td>Es kommt kein Auftrag zustande.</td><td data-label="Erlaubte nächste Status">Neu</td></tr>
+    
+  </tbody>
+</table>
+</div>
+
+<h2 id="automatisch">6 Automatische Tests</h2>
+<p class="text">225 von 225 Tests in 23 Dateien bestanden (Laufzeit 3,3 Sekunden). Sie laufen mit „npm test“ ohne zusätzliche Pakete und arbeiten mit einem festen Datum, damit das Ergebnis nicht vom Tag der Ausführung abhängt.</p>
+
+<h3>Unit-Tests <span class="notiz">(138 von 138 bestanden)</span></h3>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Datei</th><th scope="col">Geprüft wird</th><th scope="col" class="zahl">Tests</th><th scope="col" class="zahl">bestanden</th><th scope="col">Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td class="schmal"><code>tests/unit/ansprechpartner.test.js</code></td><td>Ansprechpartner: Prüfung, genau ein Hauptkontakt je Kunde (auch nach Abwählen und Löschen), Suche</td><td class="zahl" data-label="Tests">10</td><td class="zahl" data-label="bestanden">10</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/antwort.test.js</code></td><td>Weiterleitungen: nur Ziele innerhalb des CRM</td><td class="zahl" data-label="Tests">5</td><td class="zahl" data-label="bestanden">5</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/config.test.js</code></td><td>Startoptionen; Netzbetrieb nur mit Passwort; Einstellungen für die Befehle neben dem Server</td><td class="zahl" data-label="Tests">6</td><td class="zahl" data-label="bestanden">6</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/db.test.js</code></td><td>Datenbank: Schema, Verknüpfungen, Löschen mit Abhängigkeiten</td><td class="zahl" data-label="Tests">8</td><td class="zahl" data-label="bestanden">8</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/demodaten.test.js</code></td><td>Die zehn Beispielkunden sind vollständig und in sich stimmig</td><td class="zahl" data-label="Tests">4</td><td class="zahl" data-label="bestanden">4</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/format.test.js</code></td><td>Beträge und Datumsangaben lesen und schreiben; mehrdeutige Beträge werden abgelehnt</td><td class="zahl" data-label="Tests">10</td><td class="zahl" data-label="bestanden">10</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/html.test.js</code></td><td>Ausgaben werden maskiert (Schutz vor eingeschleustem Markup)</td><td class="zahl" data-label="Tests">5</td><td class="zahl" data-label="bestanden">5</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/kunden.test.js</code></td><td>Kunden: Prüfung, Anlegen, Ändern, Suche, Dubletten, Blättern</td><td class="zahl" data-label="Tests">16</td><td class="zahl" data-label="bestanden">16</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/router.test.js</code></td><td>Zuordnung der Adressen zu den Seiten</td><td class="zahl" data-label="Tests">4</td><td class="zahl" data-label="bestanden">4</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/status.test.js</code></td><td>Die sechs Status und alle 36 Kombinationen von Wechseln</td><td class="zahl" data-label="Tests">8</td><td class="zahl" data-label="bestanden">8</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/text.test.js</code></td><td>Suche: Umlaute, ß, Sonderbuchstaben, Telefonnummern, Kundennummern, unsichtbare Zeichen</td><td class="zahl" data-label="Tests">12</td><td class="zahl" data-label="bestanden">12</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/uebersicht.test.js</code></td><td>Kennzahlen der Übersicht, auch bei sehr großen Summen</td><td class="zahl" data-label="Tests">3</td><td class="zahl" data-label="bestanden">3</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/validierung.test.js</code></td><td>Eingabeprüfung: Pflichtfelder, Längen, E-Mail, Telefon, Website, PLZ, Datum, Betrag</td><td class="zahl" data-label="Tests">12</td><td class="zahl" data-label="bestanden">12</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/verkaufschancen.test.js</code></td><td>Verkaufschancen: Statuswechsel, Verlustgrund, Verlauf, Summen</td><td class="zahl" data-label="Tests">15</td><td class="zahl" data-label="bestanden">15</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/wiedervorlagen.test.js</code></td><td>Wiedervorlagen: Fälligkeit, Filter, Erledigen, Verschieben</td><td class="zahl" data-label="Tests">14</td><td class="zahl" data-label="bestanden">14</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/unit/zeitzone.test.js</code></td><td>Datum in Ortszeit: Mitternacht, Jahreswechsel, Zeitumstellung</td><td class="zahl" data-label="Tests">6</td><td class="zahl" data-label="bestanden">6</td><td><span class="ergebnis">bestanden</span></td></tr>
+    
+  </tbody>
+</table>
+</div>
+<h3>Integrationstests <span class="notiz">(87 von 87 bestanden)</span></h3>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Datei</th><th scope="col">Geprüft wird</th><th scope="col" class="zahl">Tests</th><th scope="col" class="zahl">bestanden</th><th scope="col">Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td class="schmal"><code>tests/integration/ansprechpartner.test.js</code></td><td>Ansprechpartner über die Seiten des CRM</td><td class="zahl" data-label="Tests">7</td><td class="zahl" data-label="bestanden">7</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/integration/kunden.test.js</code></td><td>Kunden anlegen, ändern, suchen, löschen über die Seiten des CRM</td><td class="zahl" data-label="Tests">16</td><td class="zahl" data-label="bestanden">16</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/integration/seiten.test.js</code></td><td>Alle Seiten mit leerer und gefüllter Datenbank, Fehlerseiten, Dateien</td><td class="zahl" data-label="Tests">12</td><td class="zahl" data-label="bestanden">12</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/integration/sicherheit.test.js</code></td><td>Fremde Formulare, manipulierte Adressen, Anmeldung, Eingabegrenzen, abgebrochene Übertragungen</td><td class="zahl" data-label="Tests">16</td><td class="zahl" data-label="bestanden">16</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/integration/skripte.test.js</code></td><td>Befehle neben dem Server: Beispieldaten laden, Datensicherung</td><td class="zahl" data-label="Tests">6</td><td class="zahl" data-label="bestanden">6</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/integration/verkaufschancen.test.js</code></td><td>Statuswechsel über die Seiten, alle unzulässigen Wechsel, Pipeline</td><td class="zahl" data-label="Tests">15</td><td class="zahl" data-label="bestanden">15</td><td><span class="ergebnis">bestanden</span></td></tr>
+    <tr><td class="schmal"><code>tests/integration/wiedervorlagen.test.js</code></td><td>Fällige Wiedervorlagen, Tageswechsel, Erledigen, Verschieben</td><td class="zahl" data-label="Tests">15</td><td class="zahl" data-label="bestanden">15</td><td><span class="ergebnis">bestanden</span></td></tr>
+    
+  </tbody>
+</table>
+</div>
+
+<h3>Beispieldaten</h3>
+<p class="text"><span class="ergebnis">bestanden</span> &nbsp;Der Befehl npm run demo lädt 10 Kunden, 15 Ansprechpartner, 15 Verkaufschancen und 16 Wiedervorlagen in eine leere Datenbank. In eine bereits gefüllte Datenbank lädt er nichts, damit sich Beispiel- und echte Daten nicht vermischen.</p>
+
+<h2 id="fehler">7 Gefundene und behobene Fehler</h2>
+<p class="text">Beim Testen und bei der Durchsicht des Programmcodes sind die folgenden Fehler aufgefallen. Alle sind behoben; die letzte Spalte nennt die Prüfung, die den Fehler heute absichert.</p>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Nr.</th><th scope="col">Fehler und Auswirkung</th><th scope="col">Gefunden durch</th><th scope="col">Behebung</th><th scope="col">Abgesichert durch</th></tr></thead>
+  <tbody>
+    <tr><td class="nummer">1</td><td><b>Eine präparierte Adresse konnte das Programm beenden</b><span class="notiz">Ein Aufruf mit Zeilenumbruch-Zeichen im Pfad (z. B. /kunden%0d%0a…/) löste beim Weiterleiten einen nicht abgefangenen Fehler aus. Das CRM wäre für alle stehen geblieben, bis es jemand neu startet. Derselbe Weg hätte außerdem eine Weiterleitung auf eine fremde Internetseite erlaubt.</span></td><td data-label="Gefunden durch">Integrationstest „Sicherheit“ mit ungewöhnlichen Adressen</td><td data-label="Behebung">Weitergeleitet wird nur noch bei schlichten Pfaden, das Ziel wird geprüft. Zusätzlich fängt das Programm jeden Fehler einer einzelnen Anfrage ab und antwortet mit einer Fehlerseite.</td><td data-label="Abgesichert durch">tests/integration/sicherheit.test.js, Browsertest I8</td></tr>
+    <tr><td class="nummer">2</td><td><b>Suche fand Namen mit Buchstaben wie ł oder ı nicht</b><span class="notiz">„malgorzata“ fand Małgorzata Nowak nicht, „yildiz“ fand Emre Yıldız nicht.</span></td><td data-label="Gefunden durch">Unit-Test der Suche mit den Namen der Beispielkunden</td><td data-label="Behebung">Die Suche setzt auch Buchstaben gleich, die sich nicht in Grundbuchstabe und Akzent zerlegen lassen (ł, ı, ø, đ, æ, œ …).</td><td data-label="Abgesichert durch">tests/unit/text.test.js, Browsertest C1</td></tr>
+    <tr><td class="nummer">3</td><td><b>Telefonnummern wurden nur in der gespeicherten Schreibweise gefunden</b><span class="notiz">Zu „0221 4710 660“ lieferten „02214710660“ und „+49 221 4710660“ keinen Treffer – so, wie Nummern vom Telefon-Display abgetippt werden.</span></td><td data-label="Gefunden durch">Vorbereitung der Suchfälle für den Browsertest</td><td data-label="Behebung">Sieht die Eingabe wie eine Telefonnummer aus, wird zusätzlich die reine Ziffernfolge verglichen; +49 und 0049 gelten als führende 0.</td><td data-label="Abgesichert durch">tests/unit/text.test.js, tests/unit/kunden.test.js, Browsertest C1</td></tr>
+    <tr><td class="nummer">4</td><td><b>Kennzahl „Gewonnen im Jahr“ rechnete zum Jahreswechsel mit dem falschen Jahr</b><span class="notiz">Ein Auftrag, der am 1. Januar in der ersten Stunde nach Mitternacht als gewonnen abgeschlossen wird, wäre dem Vorjahr zugerechnet worden, weil intern mit Weltzeit statt mit der Ortszeit verglichen wurde.</span></td><td data-label="Gefunden durch">Unit-Test, der bewusst in mitteleuropäischer Zeit rechnet</td><td data-label="Behebung">Verglichen wird mit Beginn und Ende des Kalenderjahres in Ortszeit.</td><td data-label="Abgesichert durch">tests/unit/zeitzone.test.js; alle automatischen Tests zusätzlich in vier Zeitzonen ausgeführt</td></tr>
+    <tr><td class="nummer">5</td><td><b>Nach dem Speichern war eine Weiterleitung auf eine fremde Seite möglich</b><span class="notiz">Ein präparierter Link mit einem Rücksprungziel der Form „/.//fremde-seite“ hätte nach dem Speichern aus dem CRM herausgeführt.</span></td><td data-label="Gefunden durch">Unit-Test der Rücksprungziele mit bekannten Umgehungsmustern</td><td data-label="Behebung">Das Ziel wird erst vereinheitlicht und danach geprüft; alles, was nicht eindeutig im CRM bleibt, wird verworfen.</td><td data-label="Abgesichert durch">tests/unit/antwort.test.js, tests/integration/sicherheit.test.js</td></tr>
+    <tr><td class="nummer">6</td><td><b>Seiten liefen auf dem Smartphone seitlich über</b><span class="notiz">Unsichtbare Hilfstexte für Vorleseprogramme verbreiterten Seiten mit Tabellen; die ganze Seite ließ sich seitlich verschieben.</span></td><td data-label="Gefunden durch">Messung der Seitenbreite bei 390 Pixeln</td><td data-label="Behebung">Die Hilfstexte bleiben im Rahmen der Tabelle.</td><td data-label="Abgesichert durch">Browsertest I6 (elf Seiten bei 390 Pixeln Breite)</td></tr>
+    <tr><td class="nummer">7</td><td><b>Der nächste reguläre Status war nicht als Hauptaktion erkennbar</b><span class="notiz">Auf der Seite einer Verkaufschance sahen alle Schaltflächen zum Statuswechsel gleich aus; der Regelweg war nicht hervorgehoben.</span></td><td data-label="Gefunden durch">Durchsicht der Bildschirmfotos</td><td data-label="Behebung">Genau der Regelschritt ist die rote Hauptschaltfläche.</td><td data-label="Abgesichert durch">Browsertest E12</td></tr>
+    <tr><td class="nummer">8</td><td><b>Fehlermeldung zum Betrag nannte das Feld nicht</b><span class="notiz">In der Fehlerübersicht am Seitenanfang war nicht erkennbar, auf welches Feld sich „Bitte einen Betrag … eingeben“ bezieht.</span></td><td data-label="Gefunden durch">Integrationstest der Verkaufschancen</td><td data-label="Behebung">Die Meldung beginnt mit dem Feldnamen („Wert in Euro“).</td><td data-label="Abgesichert durch">tests/unit/validierung.test.js, Browsertest E2</td></tr>
+    <tr><td class="nummer">9</td><td><b>Betreff und Notiz standen ohne Leerzeichen hintereinander</b><span class="notiz">Ohne Gestaltung – etwa für Vorleseprogramme oder beim Kopieren – wurde aus Betreff und Notiz ein zusammenhängendes Wort.</span></td><td data-label="Gefunden durch">Integrationstest, der den sichtbaren Text der Seiten liest</td><td data-label="Behebung">Zwischen den Angaben steht ein Leerzeichen (Wiedervorlagen, Ansprechpartner, Kundenliste).</td><td data-label="Abgesichert durch">tests/integration/wiedervorlagen.test.js</td></tr>
+    <tr><td class="nummer">10</td><td><b>Kleinere Mängel in Darstellung und Wortlaut</b><span class="notiz">Karten der Pipeline ohne Beschriftung von Wert und Termin; Telefonnummern, die mitten in der Nummer umbrachen; verschobene Spaltenköpfe und eine auf dem Smartphone unlesbare Tabelle der Wiedervorlagen; Einzahl und Mehrzahl in der Löschbestätigung.</span></td><td data-label="Gefunden durch">Durchsicht der Bildschirmfotos in Desktop- und Smartphone-Breite</td><td data-label="Behebung">Jeweils korrigiert; die Wiedervorlagen erscheinen auf schmalen Bildschirmen als Karten.</td><td data-label="Abgesichert durch">Bildschirmfotos in diesem Bericht, Browsertest G1 und I6</td></tr>
+    <tr><td class="nummer">11</td><td><b>Ein Kunde konnte ohne Hauptkontakt dastehen</b><span class="notiz">Wurde beim Hauptkontakt das Häkchen entfernt oder der Hauptkontakt gelöscht, hatte der Kunde keinen Hauptkontakt mehr, obwohl weitere Ansprechpartner erfasst waren: In der Kundenliste blieb die Spalte „Hauptkontakt“ leer, und auch der nächste neu angelegte Ansprechpartner wurde nicht von selbst Hauptkontakt.</span></td><td data-label="Gefunden durch">Durchsicht des Programmcodes mit Gegenprobe</td><td data-label="Behebung">Es gilt durchgehend: Hat ein Kunde Ansprechpartner, ist genau einer davon Hauptkontakt. Beim Hauptkontakt lässt sich das Häkchen nicht mehr entfernen (gewechselt wird, indem ein anderer Hauptkontakt wird); nach dem Löschen rückt der am längsten erfasste Ansprechpartner nach.</td><td data-label="Abgesichert durch">tests/unit/ansprechpartner.test.js, tests/integration/ansprechpartner.test.js, Browsertest D5</td></tr>
+    <tr><td class="nummer">12</td><td><b>Kundennummer ohne Bindestrich wurde nicht überall gefunden</b><span class="notiz">„K10001“ (ohne Bindestrich) fand den Kunden K-10001 nur in der Kundenliste, nicht bei Ansprechpartnern und Verkaufschancen. Zugleich war ein Kunde, dessen Firmenname selbst so aussieht (z. B. „K12345 Logistik“), über diesen Namensteil nicht auffindbar.</span></td><td data-label="Gefunden durch">Durchsicht des Programmcodes mit Gegenprobe</td><td data-label="Behebung">Ein Suchbegriff dieser Form steht in allen drei Suchen sowohl für die Kundennummer als auch für den eingegebenen Text.</td><td data-label="Abgesichert durch">tests/unit/text.test.js, tests/unit/kunden.test.js, tests/unit/ansprechpartner.test.js</td></tr>
+    <tr><td class="nummer">13</td><td><b>Wähl-Link bei Nummern der Form „+49 (0) 221 …“ war falsch</b><span class="notiz">Ein Klick auf eine so geschriebene Telefonnummer hätte die eingeklammerte Null mitgewählt, die bei Anrufen mit Ländervorwahl entfällt – der Anruf wäre nicht zustande gekommen.</span></td><td data-label="Gefunden durch">Durchsicht des Programmcodes mit Gegenprobe</td><td data-label="Behebung">Bei Nummern mit Ländervorwahl lässt der Link die eingeklammerte Null weg; angezeigt wird die Nummer weiter so, wie sie eingegeben wurde.</td><td data-label="Abgesichert durch">tests/integration/kunden.test.js, tests/unit/text.test.js</td></tr>
+    <tr><td class="nummer">14</td><td><b>Website-Feld: Adresse mit Port abgelehnt, E-Mail-Adresse angenommen</b><span class="notiz">Eine Internetadresse mit Portangabe (z. B. „www.firma.example:8443“) wurde als ungültig gemeldet. Umgekehrt wurde eine versehentlich eingetragene E-Mail-Adresse ohne Rückfrage als Website gespeichert.</span></td><td data-label="Gefunden durch">Durchsicht des Programmcodes mit Gegenprobe</td><td data-label="Behebung">Die Prüfung erkennt Portangaben und verlangt einen Rechnernamen; E-Mail-Adressen und Links mit eingebetteten Zugangsdaten werden abgelehnt.</td><td data-label="Abgesichert durch">tests/unit/validierung.test.js, tests/integration/kunden.test.js</td></tr>
+    <tr><td class="nummer">15</td><td><b>Unsichtbare Zeichen galten als Eingabe und störten die Suche</b><span class="notiz">Ein Pflichtfeld ließ sich mit einem unsichtbaren Zeichen „ausfüllen“ – so konnte ein Kunde entstehen, der in den Listen ohne Namen erschien. Unsichtbare Trennzeichen, wie sie beim Kopieren aus Webseiten und PDF-Dateien mitkommen, blieben außerdem im Namen stehen und verhinderten Suchtreffer.</span></td><td data-label="Gefunden durch">Durchsicht des Programmcodes mit Gegenprobe</td><td data-label="Behebung">Unsichtbare Zeichen werden beim Speichern entfernt und zählen nicht als Eingabe; die Suche übergeht sie auch in bereits gespeicherten Daten.</td><td data-label="Abgesichert durch">tests/unit/text.test.js, tests/unit/validierung.test.js, tests/unit/kunden.test.js, tests/integration/kunden.test.js</td></tr>
+    <tr><td class="nummer">16</td><td><b>Mehrdeutige Beträge wurden stillschweigend umgedeutet</b><span class="notiz">Die Eingabe „0.500“ wurde als 500 Euro gespeichert, „1.2 34“ als 1.234 Euro. Ein Tippfehler im Wert einer Verkaufschance wäre so unbemerkt in Pipeline und Kennzahlen eingegangen.</span></td><td data-label="Gefunden durch">Durchsicht des Programmcodes mit Gegenprobe</td><td data-label="Behebung">Angenommen werden nur eindeutige Schreibweisen: Tausenderpunkte oder Leerzeichen in vollständigen Dreiergruppen, Komma vor den Cent, das Eurozeichen am Anfang oder Ende. Alles andere kommt mit einem Hinweis zurück.</td><td data-label="Abgesichert durch">tests/unit/format.test.js</td></tr>
+    <tr><td class="nummer">17</td><td><b>Datensicherung: vier Schwächen des Befehls</b><span class="notiz">Zwei Sicherungen in derselben Sekunde endeten für eine davon mit einer technischen Fehlermeldung. War das CRM für den Netzbetrieb eingerichtet, verweigerte der Befehl ohne das Passwort den Dienst. Er öffnete die Datenbank mit Schreibzugriff, obwohl er nur lesen soll. Und scheiterte die Sicherung an einer beschädigten Datenbank, blieb eine leere Datei zurück, die wie eine Sicherung aussah.</span></td><td data-label="Gefunden durch">Durchsicht des Programmcodes mit Gegenprobe</td><td data-label="Behebung">Jede Sicherung erhält einen eigenen Dateinamen; der Befehl braucht nur den Ort der Datenbank und öffnet sie ausschließlich lesend. Die fertige Kopie wird geprüft, bevor der Befehl Erfolg meldet; nach einem Fehlschlag bleibt keine Datei zurück.</td><td data-label="Abgesichert durch">tests/integration/skripte.test.js, Browsertest H2</td></tr>
+    <tr><td class="nummer">18</td><td><b>Formulare ohne Herkunftsangabe wurden angenommen</b><span class="notiz">Der Schutz gegen fremde Internetseiten verließ sich darauf, dass der Browser die Herkunft eines Formulars mitteilt. Fehlte die Angabe ganz – das kommt bei sehr alten Browsern vor –, wurde die Anfrage angenommen statt abgelehnt.</span></td><td data-label="Gefunden durch">Durchsicht des Programmcodes mit Gegenprobe</td><td data-label="Behebung">Eine Anfrage, die Daten ändert, muss erkennbar aus dem CRM selbst stammen; ohne jede Herkunftsangabe wird sie abgelehnt. Hinter einem vorgeschalteten Webserver zählt dessen freigegebener Name.</td><td data-label="Abgesichert durch">tests/integration/sicherheit.test.js, Browsertest I2</td></tr>
+    <tr><td class="nummer">19</td><td><b>Sehr große Summen führten zu einer Fehlerseite</b><span class="notiz">Überstieg die Summe der Verkaufschancen den Bereich, den das Programm als ganze Zahl exakt darstellen kann (rund 90 Billionen Euro), zeigten Übersicht und Pipeline nur noch eine Fehlerseite. Erreichbar nur durch massenhafte Fehleingaben, dann aber für alle Nutzer.</span></td><td data-label="Gefunden durch">Durchsicht des Programmcodes mit Gegenprobe</td><td data-label="Behebung">Summen werden so gebildet, dass sie in jedem Fall eine Zahl ergeben.</td><td data-label="Abgesichert durch">tests/unit/uebersicht.test.js</td></tr>
+    <tr><td class="nummer">20</td><td><b>Präparierter Link ließ Programmtext als Rückmeldung erscheinen</b><span class="notiz">Ein Link mit dem Zusatz „?ok=constructor“ zeigte in der Rückmeldung am Seitenanfang ein Stück internen Programmtext. Kein Schaden, aber die Liste der erlaubten Meldungen war nicht dicht.</span></td><td data-label="Gefunden durch">Durchsicht des Programmcodes mit Gegenprobe</td><td data-label="Behebung">Angezeigt werden ausschließlich die im Programm hinterlegten Meldungen.</td><td data-label="Abgesichert durch">tests/integration/seiten.test.js</td></tr>
+    <tr><td class="nummer">21</td><td><b>Abgebrochene Übertragungen standen als Programmfehler im Protokoll</b><span class="notiz">Schloss jemand den Browser, während ein Formular gesendet wurde, schrieb das CRM einen „unerwarteten Fehler“ samt technischer Aufrufliste ins Protokoll. Echte Fehler wären darin schwerer zu erkennen gewesen.</span></td><td data-label="Gefunden durch">Durchsicht des Programmcodes mit Gegenprobe</td><td data-label="Behebung">Ein Abbruch durch den Browser gilt als gewöhnlicher Vorgang und erzeugt keinen Fehlereintrag.</td><td data-label="Abgesichert durch">tests/integration/sicherheit.test.js</td></tr>
+    <tr><td class="nummer">22</td><td><b>Postleitzahl: Zifferntastatur auf dem Smartphone</b><span class="notiz">Das Feld „PLZ“ forderte auf dem Smartphone die reine Zifferntastatur an. Postleitzahlen mit Buchstaben, wie sie etwa in den Niederlanden oder in Großbritannien üblich sind, ließen sich dort nicht eingeben.</span></td><td data-label="Gefunden durch">Durchsicht des Programmcodes mit Gegenprobe</td><td data-label="Behebung">Das Feld nutzt die gewöhnliche Tastatur; die Prüfung auf fünf Ziffern gilt wie bisher nur für Deutschland.</td><td data-label="Abgesichert durch">tests/integration/kunden.test.js</td></tr>
+    
+  </tbody>
+</table>
+</div>
+
+<h2 id="grenzen">8 Bekannte Grenzen</h2>
+<p class="text">Was bewusst nicht gebaut oder nicht geprüft wurde – als Grundlage für die Entscheidung, wie das CRM eingesetzt wird.</p>
+
+<div class="tabellenrahmen">
+<table class="tabelle">
+  <thead><tr><th scope="col">Thema</th><th scope="col">Stand</th></tr></thead>
+  <tbody>
+    <tr><td class="schmal"><b>Abnahme durch Menschen</b></td><td>Programm und Tests wurden von einer KI entwickelt und automatisiert geprüft. Eine fachliche Abnahme durch den Vertrieb und eine Sicherheitsprüfung durch eine Fachperson stehen aus; beides empfiehlt sich, bevor echte Kundendaten erfasst werden.</td></tr>
+    <tr><td class="schmal"><b>Benutzer und Rechte</b></td><td>Es gibt keine einzelnen Benutzerkonten und keine Rollen. Ohne weitere Einstellung ist das CRM nur auf dem eigenen Rechner erreichbar. Für den Betrieb im Netz verlangt es ein gemeinsames Passwort; wer was geändert hat, wird nicht festgehalten.</td></tr>
+    <tr><td class="schmal"><b>Verschlüsselung</b></td><td>Das Programm spricht kein HTTPS. Im Netz gehört es hinter einen vorgeschalteten Webserver, der die Verbindung verschlüsselt.</td></tr>
+    <tr><td class="schmal"><b>Gleichzeitiges Bearbeiten</b></td><td>Bearbeiten zwei Personen denselben Datensatz, gilt die zuletzt gespeicherte Fassung. Nur Statuswechsel sind geschützt: Ein Wechsel von einem inzwischen veralteten Stand wird abgelehnt.</td></tr>
+    <tr><td class="schmal"><b>Browser</b></td><td>Der Browsertest läuft in Chromium (Grundlage von Chrome und Edge). Firefox und Safari wurden nicht geprüft.</td></tr>
+    <tr><td class="schmal"><b>Datenmenge</b></td><td>Die automatischen Tests arbeiten mit kleinen Datenmengen. Eine einmalige Messung mit 5.000 Kunden und 10.000 Ansprechpartnern ergab Suchzeiten von 0,05 bis 0,15 Sekunden; ein Lasttest mit vielen gleichzeitigen Nutzern fand nicht statt.</td></tr>
+    <tr><td class="schmal"><b>Datensicherung</b></td><td>Die Sicherung wird von Hand gestartet (npm run sicherung). Eine automatische, regelmäßige Sicherung ist nicht eingerichtet.</td></tr>
+    <tr><td class="schmal"><b>Datenbank-Anbindung</b></td><td>Das CRM nutzt die in Node.js eingebaute SQLite-Anbindung, die Node.js 22 noch als „experimentell“ führt. Nach einem Wechsel der Node.js-Version sollten die Tests erneut laufen.</td></tr>
+    <tr><td class="schmal"><b>Nicht enthalten</b></td><td>Import und Export (z. B. CSV), E-Mail-Erinnerungen, Dateianhänge, Auswertungen über die Übersicht hinaus sowie eine Schnittstelle für andere Programme (API): Das CRM nimmt Änderungen nur aus seinen eigenen Formularen im Browser an.</td></tr>
+    
+  </tbody>
+</table>
+</div>
+
+<h2 id="bilder">9 Bildschirmfotos</h2>
+<p class="text">Aufgenommen während des Abnahmetests, mit den Daten der zehn fiktiven Kunden.</p>
+<div class="bilder">
+  <figure class="bild">
+    <img src="bilder/01-uebersicht.png" alt="Übersicht: sechs fällige Wiedervorlagen, davon vier überfällig" width="2560" height="3940" loading="lazy">
+    <figcaption><b>Bild 1</b>Übersicht: sechs fällige Wiedervorlagen, davon vier überfällig</figcaption>
+  </figure>
+  <figure class="bild">
+    <img src="bilder/02-kundenliste.png" alt="Kundenliste mit den zehn fiktiven Kunden" width="2560" height="1600" loading="lazy">
+    <figcaption><b>Bild 2</b>Kundenliste mit den zehn fiktiven Kunden</figcaption>
+  </figure>
+  <figure class="bild">
+    <img src="bilder/03-kunde-anlegen-pruefung.png" alt="Kunde anlegen: fehlerhafte Eingaben werden je Feld gemeldet" width="2560" height="1600" loading="lazy">
+    <figcaption><b>Bild 3</b>Kunde anlegen: fehlerhafte Eingaben werden je Feld gemeldet</figcaption>
+  </figure>
+  <figure class="bild">
+    <img src="bilder/04-kundensuche.png" alt="Kundensuche nach „hamburg“: zwei Treffer" width="2560" height="1600" loading="lazy">
+    <figcaption><b>Bild 4</b>Kundensuche nach „hamburg“: zwei Treffer</figcaption>
+  </figure>
+  <figure class="bild">
+    <img src="bilder/05-kunde.png" alt="Kundenseite: Stammdaten, Ansprechpartner, Verkaufschancen und Wiedervorlagen" width="2560" height="3248" loading="lazy">
+    <figcaption><b>Bild 5</b>Kundenseite: Stammdaten, Ansprechpartner, Verkaufschancen und Wiedervorlagen</figcaption>
+  </figure>
+  <figure class="bild">
+    <img src="bilder/06-pipeline.png" alt="Pipeline: 15 Verkaufschancen in den sechs definierten Status" width="2560" height="2274" loading="lazy">
+    <figcaption><b>Bild 6</b>Pipeline: 15 Verkaufschancen in den sechs definierten Status</figcaption>
+  </figure>
+  <figure class="bild">
+    <img src="bilder/07-verkaufschance.png" alt="Verkaufschance im Status „Gewonnen“ mit Fortschrittsleiste und Verlauf" width="2560" height="3018" loading="lazy">
+    <figcaption><b>Bild 7</b>Verkaufschance im Status „Gewonnen“ mit Fortschrittsleiste und Verlauf</figcaption>
+  </figure>
+  <figure class="bild">
+    <img src="bilder/08-verlustgrund.png" alt="Abschluss als „Verloren“ verlangt einen Verlustgrund" width="2560" height="1600" loading="lazy">
+    <figcaption><b>Bild 8</b>Abschluss als „Verloren“ verlangt einen Verlustgrund</figcaption>
+  </figure>
+  <figure class="bild">
+    <img src="bilder/09-wiedervorlagen.png" alt="Fällige Wiedervorlagen: überfällige zuerst, mit Aktionen" width="2560" height="1600" loading="lazy">
+    <figcaption><b>Bild 9</b>Fällige Wiedervorlagen: überfällige zuerst, mit Aktionen</figcaption>
+  </figure></div>
+<div class="bilder bilder-schmal">
+  <figure class="bild">
+    <img src="bilder/10-mobil-uebersicht.png" alt="Übersicht auf dem Smartphone (390 px)" width="780" height="1688" loading="lazy">
+    <figcaption><b>Bild 10</b>Übersicht auf dem Smartphone (390 px)</figcaption>
+  </figure>
+  <figure class="bild">
+    <img src="bilder/11-mobil-wiedervorlagen.png" alt="Fällige Wiedervorlagen auf dem Smartphone" width="780" height="1688" loading="lazy">
+    <figcaption><b>Bild 11</b>Fällige Wiedervorlagen auf dem Smartphone</figcaption>
+  </figure></div>
+
+<h2 id="wiederholen">10 Tests wiederholen</h2>
+<p class="text">Alle Tests lassen sich jederzeit erneut ausführen. Sie arbeiten mit eigenen, vorübergehenden Datenbanken und berühren die echten Daten nicht.</p>
+<pre class="befehle">npm test              # Unit- und Integrationstests, ohne zusätzliche Pakete
+npm run test:e2e      # Abnahmetest im Browser (benötigt Playwright mit Chromium)
+npm run testbericht   # alles ausführen und diesen Bericht neu schreiben</pre>
+</main>
+<footer class="breite fuss">
+  <span>CRM MAG Metall GmbH · Testbericht</span>
+  <span>Erzeugt am 28.12.2026, 16:31 Uhr mit <code>npm run testbericht</code></span>
+</footer>
+</body>
+</html>
