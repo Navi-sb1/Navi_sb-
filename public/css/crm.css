@@ -1,0 +1,1246 @@
+/*
+ * CRM – Gestaltung nach dem Simplex Corporate Design (Manual 2018).
+ *
+ * Farben:   Weiß und Schwarz tragen die Seite; Warm-Rot ist Akzent (Band, Hauptaktion,
+ *           große Zahlen), Stahlblau trägt Tabellenköpfe und Diagramme.
+ * Schrift:  Arial (Web-Ersatz für DIN Pro).
+ * Form:     rechtwinklig, keine Verläufe, keine Schatten; 2 px Radius nur an
+ *           Schaltflächen und Eingabefeldern.
+ * Rot als Textfarbe und Weiß auf Rot nur in großer Schrift (ab 19 px fett).
+ */
+
+:root {
+  color-scheme: light;
+  --flaeche: #ffffff;
+  --tinte: #000000;
+  --rot: #e64135;
+  --rot-dunkel: #c9342a;
+  --stahlblau: #5c7e96;
+  --stahlblau-dunkel: #4c6b81;
+  --stahlblau-dunkler: #3d586b;
+  --steingrau: #a2a4a3;
+  --schiefergruen: #506f6e;
+  --gedaempft: #5f6160;
+  --haarlinie: #dcdedd;
+  --rot-hell: #fbe3e1;
+  --blau-hell: #eef1f3;
+  --schrift: Arial, "Liberation Sans", Helvetica, sans-serif;
+  --festbreite: "Liberation Mono", Consolas, "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 28px;
+}
+
+body {
+  margin: 0;
+  background: var(--flaeche);
+  color: var(--tinte);
+  font: 15px/22px var(--schrift);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl {
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+a {
+  color: var(--tinte);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--stahlblau-dunkler);
+  text-decoration-thickness: 2px;
+}
+
+a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tinte);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+code {
+  font-family: var(--festbreite);
+  font-size: 14px;
+  padding: 1px 5px;
+  border: 1px solid var(--steingrau);
+  background: var(--flaeche);
+}
+
+.unsichtbar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sprunglink {
+  position: absolute;
+  left: 24px;
+  top: -100px;
+  z-index: 30;
+  padding: 10px 16px;
+  background: var(--tinte);
+  color: #fff;
+  font-weight: 700;
+}
+
+.sprunglink:focus {
+  top: 20px;
+  color: #fff;
+}
+
+.breite {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.klein {
+  margin-top: 16px;
+  color: var(--gedaempft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.leer {
+  color: var(--gedaempft);
+}
+
+/* ── Kopf ─────────────────────────────────────────────────────────────────── */
+
+.band {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 12px;
+  background: var(--rot);
+}
+
+/* Schutzraum um das Logo: mindestens die doppelte Höhe des Schriftzugs (hier 30 px). */
+.kopf-zeile {
+  display: flex;
+  align-items: center;
+  gap: 16px 32px;
+  padding-block: 30px;
+}
+
+.kopf-logo {
+  flex: none;
+  display: block;
+  line-height: 0;
+}
+
+.kopf-logo img {
+  display: block;
+  width: auto;
+  height: 20px;
+}
+
+.kopf-titel {
+  flex: 1;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.kopf-titel b {
+  color: var(--rot);
+}
+
+.kopf-suche {
+  display: flex;
+  gap: 8px;
+  flex: 0 1 380px;
+}
+
+.kopf-suche input {
+  min-width: 0;
+}
+
+.reiter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 6px solid var(--tinte);
+}
+
+.reiter a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px 11px;
+  border-top: 4px solid var(--stahlblau);
+  background: var(--blau-hell);
+  color: var(--tinte);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.reiter a:hover {
+  background: var(--haarlinie);
+}
+
+.reiter a[aria-current="page"] {
+  border-top-color: var(--rot);
+  background: var(--tinte);
+  color: #fff;
+}
+
+.zaehler {
+  min-width: 24px;
+  padding: 1px 6px;
+  background: var(--flaeche);
+  border: 1px solid var(--tinte);
+  color: var(--tinte);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  padding-block: 24px 40px;
+  min-height: 55vh;
+}
+
+.fuss {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px 24px;
+  border-top: 1px solid var(--haarlinie);
+  color: var(--gedaempft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ── Seitenkopf ───────────────────────────────────────────────────────────── */
+
+.seitenkopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 24px;
+}
+
+.seitenkopf-titel {
+  min-width: 0;
+}
+
+.seitenkopf h1 .kennz {
+  margin-left: 8px;
+  vertical-align: 6px;
+}
+
+.ueberzeile {
+  margin-bottom: 4px;
+  color: var(--gedaempft);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ueberzeile a {
+  color: var(--gedaempft);
+}
+
+.aktionen,
+.knopfzeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Schaltflächen ────────────────────────────────────────────────────────── */
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 7px 16px;
+  border: 2px solid var(--tinte);
+  border-radius: 2px;
+  background: var(--flaeche);
+  color: var(--tinte);
+  font: 700 15px/22px var(--schrift);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.knopf:hover {
+  background: var(--blau-hell);
+  color: var(--tinte);
+}
+
+/* Weiß auf Rot verlangt große, fette Schrift – deshalb 19 px. */
+.knopf-primaer {
+  border-color: var(--rot);
+  background: var(--rot);
+  color: #fff;
+  font-size: 19px;
+}
+
+.knopf-primaer:hover {
+  border-color: var(--rot-dunkel);
+  background: var(--rot-dunkel);
+  color: #fff;
+}
+
+.knopf-dunkel {
+  border-color: var(--stahlblau-dunkel);
+  background: var(--stahlblau-dunkel);
+  color: #fff;
+}
+
+.knopf-dunkel:hover {
+  border-color: var(--stahlblau-dunkler);
+  background: var(--stahlblau-dunkler);
+  color: #fff;
+}
+
+.knopf-klein {
+  min-height: 32px;
+  padding: 3px 10px;
+  border-width: 1px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.knopf-aus,
+.knopf[disabled] {
+  border-color: var(--haarlinie);
+  background: var(--flaeche);
+  color: var(--gedaempft);
+  cursor: default;
+}
+
+/* ── Meldungen ────────────────────────────────────────────────────────────── */
+
+.meldung {
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  border-left: 8px solid var(--stahlblau);
+  background: var(--blau-hell);
+}
+
+.meldung h2 {
+  margin-bottom: 8px;
+}
+
+.meldung ul {
+  padding-left: 20px;
+}
+
+.meldung p + p,
+.meldung ul + p,
+.meldung h2 + ul {
+  margin-top: 8px;
+}
+
+.meldung-ok {
+  border-left-color: var(--schiefergruen);
+  font-weight: 700;
+}
+
+.meldung-fehler,
+.meldung-warnung {
+  border-left-color: var(--rot);
+  background: var(--rot-hell);
+}
+
+.leerzustand {
+  padding: 24px;
+  border-left: 8px solid var(--stahlblau);
+  background: var(--blau-hell);
+}
+
+.leerzustand .knopf {
+  margin-top: 16px;
+}
+
+.leerzustand-gross {
+  max-width: 760px;
+  padding: 40px;
+}
+
+.leerzustand-gross h2 {
+  margin-bottom: 8px;
+  font-size: 28px;
+  line-height: 32px;
+}
+
+/* ── Formulare ────────────────────────────────────────────────────────────── */
+
+.formular {
+  max-width: 760px;
+}
+
+.feld {
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.feld label,
+.feldname {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.feldwert {
+  padding: 8px 0;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--gedaempft);
+  border-radius: 2px;
+  background: var(--flaeche);
+  color: var(--tinte);
+  font: 15px/22px var(--schrift);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input::placeholder {
+  color: var(--gedaempft);
+  opacity: 1;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: 1px;
+  border-color: var(--tinte);
+}
+
+.feld-schmal {
+  max-width: 220px;
+}
+
+.feldzeile {
+  display: flex;
+  gap: 16px;
+}
+
+.feldzeile > .feld {
+  flex: 1;
+}
+
+.feldzeile > .feld-schmal {
+  flex: 0 0 160px;
+}
+
+.feldzeile > .feld-breit {
+  flex: 2;
+}
+
+.feld-haken {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 4px 10px;
+  align-items: center;
+}
+
+.feld-haken input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--tinte);
+}
+
+.feld-haken label {
+  margin: 0;
+}
+
+.feld-haken .hinweis {
+  grid-column: 2;
+  margin: 0;
+}
+
+.pflichthinweis {
+  margin-bottom: 16px;
+}
+
+.hinweis {
+  margin-top: 4px;
+  color: var(--gedaempft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.feld-fehlerhaft input,
+.feld-fehlerhaft select,
+.feld-fehlerhaft textarea {
+  border: 2px solid var(--rot);
+}
+
+/* Fehlertexte bleiben schwarz (Rot nur in großer Schrift); der rote Balken markiert sie. */
+.fehlertext {
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 4px solid var(--rot);
+  font-weight: 700;
+}
+
+.formular > .knopfzeile {
+  margin-top: 24px;
+}
+
+.filterleiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px;
+  background: var(--blau-hell);
+}
+
+.filterleiste .feld {
+  flex: 0 1 200px;
+  margin-bottom: 0;
+}
+
+.filterleiste .feld-breit {
+  flex: 1 1 280px;
+}
+
+.trefferzeile {
+  margin: 16px 0 8px;
+  font-weight: 700;
+}
+
+.filterreiter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filterreiter a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--tinte);
+  background: var(--flaeche);
+  color: var(--tinte);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.filterreiter a:hover {
+  background: var(--blau-hell);
+}
+
+.filterreiter a[aria-current="true"] {
+  background: var(--tinte);
+  color: #fff;
+}
+
+.filterreiter .anzahl,
+.pipeline-kopf .anzahl {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Abschnitte, Tabellen, Datenlisten ────────────────────────────────────── */
+
+.abschnitt {
+  margin-top: 40px;
+}
+
+.abschnittskopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--tinte);
+}
+
+.abschnitt > p + .formular,
+.abschnitt > p + .meldung {
+  margin-top: 16px;
+}
+
+/* position: relative hält auch die unsichtbaren Hilfstexte (.unsichtbar) im Rollbereich –
+   sonst verbreitern sie auf schmalen Bildschirmen die ganze Seite. */
+.tabellenrahmen {
+  position: relative;
+  overflow-x: auto;
+}
+
+.tabelle {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabelle th,
+.tabelle td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabelle thead th {
+  background: var(--stahlblau);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tabelle tbody tr {
+  border-bottom: 1px solid var(--haarlinie);
+}
+
+.tabelle tbody tr:hover {
+  background: var(--blau-hell);
+}
+
+.tabelle tbody th {
+  font-weight: 700;
+}
+
+.tabelle tfoot th,
+.tabelle tfoot td {
+  border-top: 2px solid var(--tinte);
+  font-weight: 700;
+}
+
+.tabelle .zahl {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabelle .nummer {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.notiz {
+  display: block;
+  color: var(--gedaempft);
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.spalte-aktionen {
+  width: 1%;
+}
+
+.zeilenaktionen,
+.zeilenaktionen form {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* Wiedervorlagen: Der Zustand steht immer auch als Text in der Zeile. */
+.termin {
+  display: block;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.frist {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.spalte-betreff {
+  min-width: 220px;
+}
+
+/* Der Rand links trägt die Markierung; unmarkierte Zeilen behalten ihn unsichtbar, damit nichts springt. */
+.tabelle-wiedervorlagen th:first-child,
+.tabelle-wiedervorlagen td:first-child {
+  border-left: 6px solid transparent;
+}
+
+.tabelle-wiedervorlagen thead th:first-child {
+  border-left-color: var(--stahlblau);
+}
+
+.tabelle tbody tr.zeile-ueberfaellig,
+.tabelle tbody tr.zeile-ueberfaellig:hover {
+  background: var(--rot-hell);
+}
+
+.tabelle-wiedervorlagen .zeile-ueberfaellig > td:first-child {
+  border-left-color: var(--rot);
+}
+
+.zeile-ueberfaellig .frist {
+  font-weight: 700;
+}
+
+.tabelle-wiedervorlagen .zeile-heute > td:first-child {
+  border-left-color: var(--tinte);
+}
+
+.zeile-heute .frist {
+  font-weight: 700;
+}
+
+.zeile-erledigt .termin,
+.zeile-erledigt .spalte-betreff b {
+  font-weight: 400;
+}
+
+.zweispaltig {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 40px;
+  align-items: start;
+}
+
+.zweispaltig-abschnitte > .abschnitt {
+  min-width: 0;
+}
+
+.daten > div {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--haarlinie);
+}
+
+.daten dt {
+  font-weight: 700;
+}
+
+.daten dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.freitext {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.aufklappbar {
+  margin-top: 16px;
+}
+
+.aufklappbar summary {
+  display: inline-block;
+  padding: 6px 0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.aufklappbar[open] summary {
+  margin-bottom: 8px;
+}
+
+.terminliste {
+  padding: 0;
+  list-style: none;
+}
+
+.terminliste li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--haarlinie);
+}
+
+/* ── Kennzeichen ──────────────────────────────────────────────────────────── */
+
+.kennz {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--tinte);
+  background: var(--flaeche);
+  color: var(--tinte);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.kennz-qualifiziert,
+.kennz-kunde-interessent {
+  background: var(--blau-hell);
+}
+
+.kennz-angebot,
+.kennz-haupt {
+  border-color: var(--stahlblau-dunkel);
+  background: var(--stahlblau-dunkel);
+  color: #fff;
+}
+
+.kennz-verhandlung {
+  border-color: var(--schiefergruen);
+  background: var(--schiefergruen);
+  color: #fff;
+}
+
+.kennz-gewonnen,
+.kennz-kunde-aktiv {
+  background: var(--tinte);
+  color: #fff;
+}
+
+.kennz-verloren,
+.kennz-kunde-inaktiv {
+  border-color: var(--steingrau);
+  color: var(--gedaempft);
+}
+
+/* ── Übersicht ────────────────────────────────────────────────────────────── */
+
+.kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kennzahl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-top: 4px solid var(--stahlblau);
+  background: var(--blau-hell);
+  color: var(--tinte);
+  text-decoration: none;
+}
+
+.kennzahl:hover {
+  border-top-color: var(--tinte);
+  color: var(--tinte);
+}
+
+.kennzahl-name {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kennzahl-wert {
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.kennzahl-zusatz {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.kennzahl-hervorgehoben {
+  border-top-color: var(--rot);
+}
+
+.kennzahl-hervorgehoben .kennzahl-wert {
+  color: var(--rot);
+}
+
+.spalte-balken {
+  width: 38%;
+  vertical-align: middle;
+}
+
+.tabelle .spalte-balken {
+  vertical-align: middle;
+}
+
+.balken {
+  display: block;
+  width: 100%;
+  height: 12px;
+}
+
+.balken-wert {
+  fill: var(--stahlblau);
+}
+
+.tabelle tbody tr:not(.zeile-abschluss) + tr.zeile-abschluss {
+  border-top: 2px solid var(--steingrau);
+}
+
+/* ── Verkaufschancen ──────────────────────────────────────────────────────── */
+
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.pipeline-kopf {
+  padding: 8px 10px;
+  background: var(--stahlblau);
+  color: #fff;
+}
+
+.pipeline-abschluss .pipeline-kopf {
+  background: var(--tinte);
+}
+
+.pipeline-kopf h2 {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.pipeline-summe {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pipeline-leer,
+.pipeline-rest {
+  padding: 10px;
+  color: var(--gedaempft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.karten {
+  padding: 0;
+  list-style: none;
+}
+
+.karte {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid var(--steingrau);
+  border-left: 4px solid var(--stahlblau);
+  background: var(--flaeche);
+  overflow-wrap: anywhere;
+}
+
+.pipeline-abschluss .karte {
+  border-left-color: var(--tinte);
+}
+
+.karte-titel {
+  font-weight: 700;
+}
+
+.karte-kunde,
+.karte-termin {
+  color: var(--gedaempft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.karte-wert {
+  font-variant-numeric: tabular-nums;
+}
+
+.termin-verstrichen {
+  color: var(--tinte);
+  font-weight: 700;
+}
+
+.karte form {
+  margin-top: 6px;
+}
+
+.karte .knopf {
+  width: 100%;
+  white-space: normal;
+}
+
+.statusleiste {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.schritt {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px 10px;
+  border-top: 4px solid var(--stahlblau);
+  background: var(--blau-hell);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.schritt-nr {
+  margin-right: 4px;
+  font-weight: 400;
+}
+
+.schritt-erreicht {
+  background: var(--stahlblau);
+  color: #fff;
+}
+
+.schritt-aktuell {
+  border-top-color: var(--rot);
+  background: var(--tinte);
+  color: #fff;
+}
+
+/* ── Schmale Bildschirme ──────────────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .pipeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .kennzahlen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .breite {
+    padding-inline: 16px;
+  }
+
+  .kopf-zeile {
+    flex-wrap: wrap;
+  }
+
+  .kopf-suche {
+    flex: 1 1 100%;
+  }
+
+  .reiter a {
+    padding-inline: 12px;
+  }
+
+  .zweispaltig,
+  .pipeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feldzeile {
+    display: block;
+  }
+
+  .feld-schmal {
+    max-width: none;
+  }
+
+  .daten > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .statusleiste {
+    flex-direction: column;
+  }
+
+  .kennzahl-wert {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .zeilenaktionen,
+  .zeilenaktionen form {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .knopf {
+    white-space: normal;
+  }
+
+  /* Wiedervorlagen stehen auf schmalen Bildschirmen als Karten untereinander:
+     Termin, Betreff, Bezüge, Aktionen – ohne seitliches Rollen. */
+  .tabelle-wiedervorlagen,
+  .tabelle-wiedervorlagen tbody,
+  .tabelle-wiedervorlagen tbody tr,
+  .tabelle-wiedervorlagen td {
+    display: block;
+  }
+
+  .tabelle-wiedervorlagen thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tabelle-wiedervorlagen tbody tr {
+    padding: 12px 12px 12px 10px;
+    border-left: 6px solid transparent;
+  }
+
+  .tabelle-wiedervorlagen tbody tr.zeile-ueberfaellig {
+    border-left-color: var(--rot);
+  }
+
+  .tabelle-wiedervorlagen tbody tr.zeile-heute {
+    border-left-color: var(--tinte);
+  }
+
+  .tabelle-wiedervorlagen td,
+  .tabelle-wiedervorlagen td:first-child {
+    width: auto;
+    padding: 2px 0;
+    border-left: 0;
+  }
+
+  .tabelle-wiedervorlagen td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+  }
+
+  .tabelle-wiedervorlagen .zelle-leer {
+    display: none;
+  }
+
+  .tabelle-wiedervorlagen .termin,
+  .tabelle-wiedervorlagen .frist {
+    display: inline;
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .tabelle-wiedervorlagen .termin::after {
+    content: " · ";
+    font-weight: 400;
+  }
+
+  .tabelle-wiedervorlagen .spalte-betreff {
+    min-width: 0;
+  }
+
+  .tabelle-wiedervorlagen td.spalte-aktionen {
+    padding-top: 10px;
+  }
+}
+
+@media (max-width: 460px) {
+  .kennzahlen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .band,
+  .kopf-suche,
+  .reiter,
+  .aktionen,
+  .knopfzeile,
+  .zeilenaktionen,
+  .filterleiste,
+  .filterreiter,
+  .seitenleiste,
+  .sprunglink {
+    display: none;
+  }
+
+  main {
+    padding-top: 0;
+  }
+}
+
+.seitenleiste {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.seitenleiste-stand {
+  font-variant-numeric: tabular-nums;
+}

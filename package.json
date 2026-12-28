@@ -1,0 +1,19 @@
+{
+  "name": "mag-metall-crm",
+  "version": "1.0.0",
+  "description": "CRM für die MAG Metall GmbH: Kunden, Ansprechpartner, Verkaufschancen und Wiedervorlagen",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node scripts/demo-laden.js",
+    "sicherung": "node scripts/sicherung.js",
+    "test": "node --test \"tests/unit/*.test.js\" \"tests/integration/*.test.js\"",
+    "test:e2e": "node tests/e2e/abnahme.js",
+    "testbericht": "node scripts/testbericht.js"
+  }
+}

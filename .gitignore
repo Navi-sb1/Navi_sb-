@@ -1,0 +1,9 @@
+# Laufzeitdaten: Datenbank und Sicherungen gehören nicht ins Repository
+/data/
+
+# Zwischenergebnisse der Testläufe (der fertige Testbericht liegt in docs/)
+/tests/ergebnisse/
+
+node_modules/
+.DS_Store
+*.log
